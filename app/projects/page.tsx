@@ -3,7 +3,7 @@ import { ProjectsContent } from '@/components/sections/ProjectsContent';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'A showcase of projects by Veljko Vukotic — fullstack, frontend, and backend.',
+  description: 'A showcase of projects by Veljko Vukotic — data engineering, fullstack, frontend and backend.',
 };
 
 export default function ProjectsPage() {

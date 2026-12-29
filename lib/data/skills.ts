@@ -1,47 +1,42 @@
 import { Skill, SkillCategory } from '@/types';
 
-export const skills: Skill[] = [
-  // Frontend
-  { name: 'React', category: 'Frontend' },
-  { name: 'Angular', category: 'Frontend' },
-  { name: 'Vue.js', category: 'Frontend' },
-  { name: 'JavaScript', category: 'Frontend' },
-  { name: 'TypeScript', category: 'Frontend' },
-  { name: 'HTML', category: 'Frontend' },
-  { name: 'CSS', category: 'Frontend' },
+const skillsByCategory: Record<SkillCategory, string[]> = {
+  Frontend: ['React', 'Angular', 'Vue.js', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
+  Backend: ['Java', 'Python', 'PHP', 'Node.js', 'Go', 'C', 'C++'],
+  'Data engineering': [
+    'Apache Spark (PySpark)',
+    'Apache Kafka',
+    'Apache Airflow',
+    'dbt',
+    'DuckDB',
+    'Parquet',
+    'ETL / ELT',
+  ],
+  'Databases and cloud': [
+    'SQL',
+    'MySQL',
+    'PostgreSQL',
+    'Oracle',
+    'Redis',
+    'Neo4j',
+    'Firebase',
+    'AWS (S3, RDS)',
+  ],
+  'Machine learning': ['XGBoost', 'Feature engineering', 'Model deployment'],
+  'DevOps and tools': ['Docker', 'Linux', 'Git', 'Cronicle', 'REST APIs'],
+  'AI tools': ['Claude Code', 'Codex'],
+  Languages: ['Serbian (native)', 'English (professional)'],
+};
 
-  // Backend
-  { name: 'Java', category: 'Backend' },
-  { name: 'Python', category: 'Backend' },
-  { name: 'PHP', category: 'Backend' },
-  { name: 'Node.js', category: 'Backend' },
-  { name: 'Go', category: 'Backend' },
-  { name: 'C', category: 'Backend' },
-  { name: 'C++', category: 'Backend' },
+const categories = Object.keys(skillsByCategory) as SkillCategory[];
 
-  // Databases
-  { name: 'PostgreSQL', category: 'Databases' },
-  { name: 'Firebase', category: 'Databases' },
-  { name: 'Oracle', category: 'Databases' },
-  { name: 'SQL', category: 'Databases' },
-  { name: 'Neo4j', category: 'Databases' },
-
-  // DevOps/Tools
-  { name: 'Git', category: 'DevOps/Tools' },
-  { name: 'Docker', category: 'DevOps/Tools' },
-  { name: 'REST APIs', category: 'DevOps/Tools' },
-];
-
-const CATEGORY_ORDER: SkillCategory[] = [
-  'Frontend',
-  'Backend',
-  'Databases',
-  'DevOps/Tools',
-];
+export const skills: Skill[] = categories.flatMap((category) =>
+  skillsByCategory[category].map((name) => ({ name, category }))
+);
 
 export function getSkillsByCategory() {
-  return CATEGORY_ORDER.map((cat) => ({
-    category: cat,
-    skills: skills.filter((s) => s.category === cat),
+  return categories.map((category) => ({
+    category,
+    skills: skills.filter((s) => s.category === category),
   }));
 }
