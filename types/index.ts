@@ -1,5 +1,20 @@
-export type ProjectTag = 'Frontend' | 'Backend' | 'Fullstack';
-export type SkillCategory = 'Frontend' | 'Backend' | 'DevOps/Tools' | 'Databases';
+export type ProjectTag = 'Frontend' | 'Backend' | 'Fullstack' | 'Data engineering';
+export type SkillCategory =
+  | 'Frontend'
+  | 'Backend'
+  | 'Data engineering'
+  | 'Databases and cloud'
+  | 'Machine learning'
+  | 'DevOps and tools'
+  | 'AI tools'
+  | 'Languages';
+
+export interface GalleryImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: { en: string; sr: string };
+}
 
 export interface Project {
   slug: string;
@@ -16,7 +31,7 @@ export interface Project {
   backendUrl?: string | null;
   demoUrl?: string | null;
   featured: boolean;
-  gallery?: string[];
+  gallery?: GalleryImage[];
 }
 
 export interface Skill {
@@ -31,6 +46,7 @@ export interface ExperienceBullet {
 export interface Experience {
   company: string;
   role: string;
+  industry: string;
   period: string;
   location: string;
   bullets: string[];

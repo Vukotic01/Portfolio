@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { iconButtonClass } from './Button';
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [mounted, setMounted] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setMounted(true);
@@ -21,15 +24,17 @@ export function ThemeToggle() {
     localStorage.setItem('theme', next);
   };
 
-  if (!mounted) return <div className="w-9 h-9" />;
+  if (!mounted) return <div className="size-10 max-md:size-11 pointer-coarse:size-11" />;
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      className="w-9 h-9 flex items-center justify-center rounded-lg border border-border text-text-muted hover:text-accent hover:border-accent/40 transition-all duration-200"
-      aria-label="Toggle theme"
+      className={iconButtonClass}
+      aria-label={theme === 'dark' ? t.nav.lightTheme : t.nav.darkTheme}
+      title={theme === 'dark' ? t.nav.lightTheme : t.nav.darkTheme}
     >
-      {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+      {theme === 'dark' ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}
     </button>
   );
 }

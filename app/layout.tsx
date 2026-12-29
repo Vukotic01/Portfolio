@@ -1,31 +1,14 @@
 import type { Metadata } from 'next';
-import { Syne, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
-import { ScrollProgress } from '@/components/ui/ScrollProgress';
-import { CursorSpotlight } from '@/components/ui/CursorSpotlight';
-import { ParticleCanvas } from '@/components/ui/ParticleCanvas';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains',
+// latin-ext covers the Serbian letters č, ć, đ, š and ž.
+const geist = Geist({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-geist',
   display: 'swap',
 });
 
@@ -51,14 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={geist.variable}
     >
-      <body className="min-h-screen flex flex-col bg-bg text-text-primary">
+      <body className="flex min-h-screen flex-col bg-bg font-sans text-body text-text">
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()` }} />
-        <ScrollProgress />
-        <CursorSpotlight />
-        <ParticleCanvas />
-        <div className="aurora-bg" aria-hidden />
         <LanguageProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

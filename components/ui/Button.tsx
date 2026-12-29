@@ -1,51 +1,34 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils/cn';
-import { forwardRef } from 'react';
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
-  asChild?: boolean;
-  href?: string;
+const base =
+  'inline-flex min-h-10 items-center justify-center rounded-md border px-4 py-2 text-ui font-medium transition-colors active:translate-y-px max-md:min-h-11 pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:translate-y-0 disabled:border-line disabled:bg-surface disabled:text-muted';
+
+const variants = {
+  primary:
+    'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
+  outline:
+    'border-control-line text-text hover:border-text hover:bg-surface active:bg-line',
+};
+
+/** Shared by <button>, <a> and <Link>, so actions look the same whatever the element. */
+export function buttonClass(variant: keyof typeof variants, className?: string) {
+  return cn(base, variants[variant], className);
 }
 
-const variantClasses = {
-  primary:
-    'bg-accent text-white hover:bg-accent/90 shadow-[0_0_20px_rgba(14,165,233,0.3)] hover:shadow-[0_0_30px_rgba(14,165,233,0.5)]',
-  secondary:
-    'bg-surface-secondary text-text-primary border border-border hover:border-accent/50 hover:bg-surface-tertiary',
-  ghost: 'text-text-muted hover:text-text-primary hover:bg-surface-secondary',
-  outline:
-    'border border-accent text-accent hover:bg-accent hover:text-white',
-};
+/** Plain text action. The minimum height keeps a comfortable target. */
+export const textLinkClass =
+  'inline-flex min-h-10 items-center text-ui font-medium text-accent underline decoration-1 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-2 active:text-text max-md:min-h-11 pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:text-muted disabled:no-underline';
 
-const sizeClasses = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-sm',
-  lg: 'px-8 py-4 text-base',
-};
+/** Icon-only controls. Always pair with aria-label and title. */
+export const iconButtonClass =
+  'inline-flex size-10 shrink-0 items-center justify-center rounded-sm text-ui font-medium text-muted transition-colors hover:bg-surface hover:text-text active:bg-line max-md:size-11 pointer-coarse:size-11 disabled:cursor-not-allowed disabled:opacity-50';
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => {
-    return (
-      <motion.button
-        ref={ref}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
-          variantClasses[variant],
-          sizeClasses[size],
-          className
-        )}
-        {...(props as React.ComponentProps<typeof motion.button>)}
-      >
-        {children}
-      </motion.button>
-    );
-  }
-);
-
-Button.displayName = 'Button';
+/** Selectable text: navigation and filters. The underline marks the selected item without relying on color. */
+export function selectableClass(selected: boolean) {
+  return cn(
+    'inline-flex min-h-10 items-center text-ui font-medium underline decoration-2 underline-offset-8 transition-colors active:text-accent max-md:min-h-11 pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:opacity-50',
+    selected
+      ? 'text-text decoration-accent'
+      : 'text-muted decoration-transparent hover:text-text hover:decoration-control-line'
+  );
+}
